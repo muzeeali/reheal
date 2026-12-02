@@ -58,6 +58,12 @@ $(function () {
     }
   });
 
+  // Header scroll shadow
+  var $nav = $('.nav');
+  $(window).on('scroll', function () {
+    $nav.toggleClass('scrolled', $(this).scrollTop() > 12);
+  }).trigger('scroll');
+
   // Appointment form handler
   $('.form form').on('submit', function (e) {
     e.preventDefault();

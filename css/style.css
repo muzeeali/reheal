@@ -267,3 +267,17 @@ form .btn{margin-top:28px;width:100%;justify-content:center}
   .mobile-menu .mobile-wa{display:inline-flex}
   .mobile-menu .mobile-wa span{display:inline}
 }
+
+/* Polish, scroll shadow & micro-interactions */
+.nav{transition:box-shadow .25s ease}
+.nav.scrolled{box-shadow:0 10px 30px -18px rgba(16,40,61,.28)}
+.cred,.quote,.care-card,.story{transition:transform .25s ease,box-shadow .25s ease}
+.cred:hover,.quote:hover,.care-card:hover,.story:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(16,40,61,.3)}
+.reveal:nth-child(2){transition-delay:.08s}
+.reveal:nth-child(3){transition-delay:.16s}
+.reveal:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .cred,.quote,.care-card,.story,.nav{transition:none}
+  .cred:hover,.quote:hover,.care-card:hover,.story:hover{transform:none;box-shadow:none}
+  .reveal:nth-child(2),.reveal:nth-child(3),.reveal:nth-child(4){transition-delay:0s}
+}

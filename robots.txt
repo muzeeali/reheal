@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reheal-physio.netlify.app/sitemap.xml
