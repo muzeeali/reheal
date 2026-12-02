@@ -28,6 +28,36 @@ $(function () {
     }
   });
 
+  // Mobile 3-dots menu toggle
+  var $menuToggle = $('.menu-toggle');
+  var $mobileMenu = $('#mobile-menu');
+
+  function closeMobileMenu() {
+    $mobileMenu.removeClass('open').attr('hidden', true);
+    $menuToggle.attr('aria-expanded', 'false');
+  }
+
+  $menuToggle.on('click', function (e) {
+    e.stopPropagation();
+    var isOpen = $mobileMenu.hasClass('open');
+    if (isOpen) {
+      closeMobileMenu();
+    } else {
+      $mobileMenu.addClass('open').removeAttr('hidden');
+      $menuToggle.attr('aria-expanded', 'true');
+    }
+  });
+
+  $mobileMenu.on('click', 'a', function () {
+    closeMobileMenu();
+  });
+
+  $(document).on('click', function (e) {
+    if ($mobileMenu.hasClass('open') && !$(e.target).closest('.nav').length) {
+      closeMobileMenu();
+    }
+  });
+
   // Appointment form handler
   $('.form form').on('submit', function (e) {
     e.preventDefault();
